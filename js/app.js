@@ -1,6 +1,7 @@
 // TaskFlow Application
 
 const taskInput = document.getElementById('taskInput');
+const prioritySelect = document.getElementById('prioritySelect');
 const addTaskBtn = document.getElementById('addTask');
 const taskList = document.getElementById('taskList');
 
@@ -23,6 +24,7 @@ function addTask() {
     const task = {
         id: Date.now(),
         text: taskText,
+        priority: prioritySelect.value,
         completed: false
     };
 
@@ -44,11 +46,30 @@ function saveTasks() {
 
 function renderTasks() {
     taskList.innerHTML = '';
-    tasks.forEach(task => {
-        const li = document.createElement('li');
-        li.className = 'task-item';
-        li.textContent = task.text;
 
+    // Sort by priority: high -> medium -> low
+    const priorityOrder = { high: 0, medium: 1, low: 2 };
+    const sortedTasks = [...tasks].sort((a, b) =>
+        priorityOrder[a.priority || 'medium'] - priorityOrder[b.priority || 'medium']
+    );
+
+    sortedTasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = `task-item priority-${task.priority || 'medium'}`;
+
+        // Priority badge
+        const badge = document.createElement('span');
+        badge.className = `priority-badge ${task.priority || 'medium'}`;
+        badge.textContent = (task.priority || 'medium').toUpperCase();
+        li.appendChild(badge);
+
+        // Task text
+        const textSpan = document.createElement('span');
+        textSpan.className = 'task-text';
+        textSpan.textContent = task.text;
+        li.appendChild(textSpan);
+
+        // Delete button
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Delete';
         deleteBtn.className = 'delete-btn';
