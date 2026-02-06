@@ -93,3 +93,13 @@ h1 {
 .task-text {
     flex: 1;
 }
+
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+}
