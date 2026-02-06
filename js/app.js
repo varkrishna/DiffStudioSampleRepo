@@ -6,6 +6,9 @@ const taskList = document.getElementById('taskList');
 
 // Add task event
 addTaskBtn.addEventListener('click', addTask);
+taskInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') addTask();
+});
 
 function addTask() {
     const taskText = taskInput.value.trim();
@@ -14,7 +17,14 @@ function addTask() {
     const li = document.createElement('li');
     li.className = 'task-item';
     li.textContent = taskText;
-    taskList.appendChild(li);
 
+    // Add delete button
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.onclick = () => li.remove();
+    li.appendChild(deleteBtn);
+
+    taskList.appendChild(li);
     taskInput.value = '';
 }
