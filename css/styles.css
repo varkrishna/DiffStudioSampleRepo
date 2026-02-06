@@ -38,6 +38,12 @@ h1 {
     border-radius: 4px;
 }
 
+#prioritySelect {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
 #addTask {
     padding: 10px 20px;
     background: #007bff;
@@ -70,4 +76,42 @@ h1 {
 
 .delete-btn:hover {
     background: #c82333;
+}
+
+/* Priority colors */
+.task-item.priority-high {
+    border-left: 4px solid #dc3545;
+    background-color: #fff5f5;
+}
+
+.task-item.priority-medium {
+    border-left: 4px solid #ffc107;
+    background-color: #fffbf0;
+}
+
+.task-item.priority-low {
+    border-left: 4px solid #28a745;
+    background-color: #f0fff4;
+}
+
+.priority-badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-right: 10px;
+}
+
+.priority-badge.high {
+    background: #dc3545;
+    color: white;
+}
+
+.priority-badge.medium {
+    background: #ffc107;
+    color: #333;
+}
+
+.priority-badge.low {
+    background: #28a745;
+    color: white;
 }

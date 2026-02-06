@@ -11,6 +11,11 @@
         <h1>TaskFlow</h1>
         <div class="task-input">
             <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <select id="prioritySelect">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
             <button id="addTask">Add Task</button>
         </div>
         <ul id="taskList"></ul>
