@@ -21,7 +21,11 @@ renderTasks();
 
 function addTask() {
     const taskText = taskInput.value.trim();
-    if (taskText === '') return;
+    if (taskText === '' || taskText.length < 1) {
+        taskInput.classList.add('error');
+        setTimeout(() => taskInput.classList.remove('error'), 500);
+        return;
+    }
 
     const task = {
         id: Date.now(),
