@@ -32,6 +32,15 @@ function addTask() {
     taskInput.value = '';
 }
 
+function toggleComplete(id) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+        task.completed = !task.completed;
+        saveTasks();
+        renderTasks();
+    }
+}
+
 function deleteTask(id) {
     tasks = tasks.filter(task => task.id !== id);
     saveTasks();
@@ -46,9 +55,22 @@ function renderTasks() {
     taskList.innerHTML = '';
     tasks.forEach(task => {
         const li = document.createElement('li');
-        li.className = 'task-item';
-        li.textContent = task.text;
+        li.className = 'task-item' + (task.completed ? ' completed' : '');
 
+        // Checkbox for completion
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.onchange = () => toggleComplete(task.id);
+        li.appendChild(checkbox);
+
+        // Task text
+        const textSpan = document.createElement('span');
+        textSpan.className = 'task-text';
+        textSpan.textContent = task.text;
+        li.appendChild(textSpan);
+
+        // Delete button
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Delete';
         deleteBtn.className = 'delete-btn';
